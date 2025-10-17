@@ -1,0 +1,112 @@
+.dashboard-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+
+  .header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 768px) {
+      padding: 16px 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px 12px;
+      gap: 8px;
+    }
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    @media (max-width: 480px) {
+      gap: 10px;
+    }
+
+    .logo-icon {
+      font-size: 3rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+
+      @media (max-width: 768px) {
+        font-size: 2.5rem;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 2rem;
+      }
+    }
+
+    .logo-text {
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+
+        @media (max-width: 768px) {
+          font-size: 1.4rem;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 1.2rem;
+        }
+      }
+
+      p {
+        margin: 4px 0 0 0;
+        font-size: 0.75rem;
+        color: #667eea;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+
+        @media (max-width: 480px) {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .header-actions {
+    .current-time {
+      font-size: 0.95rem;
+      color: #667eea;
+      font-weight: 600;
+      background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 0.1) 0%,
+        rgba(118, 75, 162, 0.1) 100%
+      );
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: "Courier New", monospace;
+
+      @media (max-width: 768px) {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+      }
+    }
+  }
+}

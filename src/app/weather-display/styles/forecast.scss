@@ -1,0 +1,177 @@
+.forecast-container {
+  grid-column: span 12;
+  background: transparent;
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 20px 16px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 16px 12px;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+
+    @media (max-width: 768px) {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+
+      @media (max-width: 768px) {
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .forecast-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      gap: 10px;
+    }
+
+    .forecast-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      box-sizing: border-box;
+
+      @media (max-width: 768px) {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        border-color: rgba(255, 255, 255, 0.5);
+
+        @media (max-width: 768px) {
+          transform: none;
+        }
+      }
+
+      .forecast-date {
+        font-size: 1rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+
+        @media (max-width: 768px) {
+          font-size: 0.8rem;
+          margin-bottom: 12px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 0.75rem;
+          margin-bottom: 10px;
+        }
+      }
+
+      .forecast-temps {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 16px;
+
+        @media (max-width: 768px) {
+          gap: 16px;
+          margin-bottom: 10px;
+        }
+
+        @media (max-width: 480px) {
+          gap: 12px;
+          margin-bottom: 8px;
+        }
+
+        .temp-high {
+          font-size: 2rem;
+          font-weight: 900;
+          color: #fca5a5;
+
+          @media (max-width: 768px) {
+            font-size: 1.5rem;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 1.3rem;
+          }
+        }
+
+        .temp-low {
+          font-size: 2rem;
+          font-weight: 900;
+          color: #93c5fd;
+
+          @media (max-width: 768px) {
+            font-size: 1.5rem;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 1.3rem;
+          }
+        }
+      }
+
+      .forecast-condition {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.9);
+        text-transform: capitalize;
+        font-weight: 500;
+        word-break: break-word;
+
+        @media (max-width: 768px) {
+          font-size: 0.85rem;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+}

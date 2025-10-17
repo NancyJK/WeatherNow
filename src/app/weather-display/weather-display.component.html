@@ -1,0 +1,195 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-icon">☁️</div>
+        <div class="logo-text">
+          <h1>WeatherNow</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="current-time">{{ getCurrentTime() }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-wrapper">
+      <div class="search-icon">🔍</div>
+      <input
+        type="text"
+        [(ngModel)]="cityInput"
+        placeholder="Search city or location..."
+        (keyup.enter)="searchWeather(cityInput)"
+        [disabled]="loading"
+        class="search-input"
+      />
+      <button
+        (click)="searchWeather(cityInput)"
+        [disabled]="loading"
+        class="search-button"
+      >
+        {{ loading ? "Loading..." : "Search" }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State (only on first load) -->
+  <div *ngIf="loading && !weatherData" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Retrieving weather data...</p>
+  </div>
+
+  <!-- updating indicator -->
+  <div *ngIf="isUpdating" class="updating-overlay">
+    <div class="small-spinner"></div>
+    <span>Updating...</span>
+  </div>
+
+  <!-- Error Toast Notification -->
+  <div *ngIf="errorMessage" class="error-toast">
+    <div class="toast-content">
+      <span class="toast-icon">⚠️</span>
+      <span class="toast-message">{{ errorMessage }}</span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Content -->
+  <div *ngIf="!loading && weatherData" class="dashboard-content">
+    <!-- Current Location Card -->
+    <div class="info-card location-card">
+      <div class="card-header">
+        <h2>Current Location</h2>
+      </div>
+      <div class="location-info">
+        <h3>{{ weatherData.nearest_area[0].areaName[0].value }}</h3>
+        <p>{{ weatherData.nearest_area[0].country[0].value }}</p>
+        <div class="coordinates">
+          <span>Lat: {{ weatherData.nearest_area[0].latitude }}</span>
+          <span>Lon: {{ weatherData.nearest_area[0].longitude }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Weather Card -->
+    <div class="info-card weather-card">
+      <div class="card-header">
+        <h2>Current Weather</h2>
+      </div>
+      <div class="weather-primary">
+        <div class="temperature-large">
+          {{ weatherData.current_condition[0].temp_C
+          }}<span class="unit">°C</span>
+        </div>
+        <div class="weather-description">
+          {{ weatherData.current_condition[0].weatherDesc[0].value }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Weather Metrics Grid -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-content">
+          <div class="metric-label">Feels Like</div>
+          <div class="metric-value">
+            {{ weatherData.current_condition[0].FeelsLikeC }}°C
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-content">
+          <div class="metric-label">Humidity</div>
+          <div class="metric-value">
+            {{ weatherData.current_condition[0].humidity }}%
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-content">
+          <div class="metric-label">Wind Speed</div>
+          <div class="metric-value">
+            {{ weatherData.current_condition[0].windspeedKmph }} km/h
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-content">
+          <div class="metric-label">Wind Direction</div>
+          <div class="metric-value">
+            {{ weatherData.current_condition[0].winddir16Point }}
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-content">
+          <div class="metric-label">Pressure</div>
+          <div class="metric-value">
+            {{ weatherData.current_condition[0].pressure }} mb
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-content">
+          <div class="metric-label">Visibility</div>
+          <div class="metric-value">
+            {{ weatherData.current_condition[0].visibility }} km
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forecast Section -->
+    <div class="forecast-container">
+      <div class="section-header">
+        <h2>3-Day Forecast</h2>
+      </div>
+      <div class="forecast-cards">
+        <div *ngFor="let day of getForecastDays()" class="forecast-item">
+          <div class="forecast-date">{{ day.date }}</div>
+          <div class="forecast-temps">
+            <span class="temp-high">↑ {{ day.maxTemp }}°</span>
+            <span class="temp-low">↓ {{ day.minTemp }}°</span>
+          </div>
+          <div class="forecast-condition">{{ day.description }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="map-section">
+      <div class="section-header">
+        <h2>🗺️ Location Map</h2>
+        <div class="map-controls">
+          <button
+            [class.active]="mapView === 'street'"
+            (click)="setMapView('street')"
+          >
+            Street
+          </button>
+          <button
+            [class.active]="mapView === 'satellite'"
+            (click)="setMapView('satellite')"
+          >
+            Satellite
+          </button>
+          <button
+            [class.active]="mapView === 'weather'"
+            (click)="setMapView('weather')"
+          >
+            Weather
+          </button>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe [src]="getMapUrl()" allowfullscreen="" loading="lazy"> </iframe>
+      </div>
+    </div>
+  </div>
+</div>
