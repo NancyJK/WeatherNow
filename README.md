@@ -2,6 +2,8 @@
 
 A simple weather app I built to learn Angular. Search any city and see current weather, 3-day forecast, and interactive maps!
 
+[live demo](https://weathernow-nk.vercel.app/)
+
 ![Weather Dashboard](https://img.shields.io/badge/Angular-19.2-red)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)
 ![RxJS](https://img.shields.io/badge/RxJS-7.8-purple)
